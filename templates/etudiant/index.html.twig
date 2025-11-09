@@ -1,0 +1,11 @@
+{# templates/etudiant/index.html.twig #}
+
+{% extends 'base.html.twig' %} {# HÉRITAGE : C'est le template fils #}
+
+{% block title %}Page Fils : Test d'Héritage{% endblock %}
+
+{% block body %}
+    <h1>Contenu de la page enfant (index.html.twig)</h1>
+    <p>Cette page hérite de la structure de *base.html.twig* et remplace le bloc `body`.</p>
+    <a href="{{ path('liste') }}">Voir la liste des étudiants</a>
+{% endblock %}

@@ -1,0 +1,33 @@
+{# templates/etudiant/module_index.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Modules{% endblock %}
+
+{% block body %}
+    <h1>Liste des modules (I.7)</h1>
+
+    <table border="1" style="width: 100%; border-collapse: collapse;">
+        <tr>
+            <th>idModule</th>
+            <th>Nom</th>
+            <th>Enseignant</th>
+            <th>Nbre Heures</th>
+            <th>Date</th>
+            <th>Affectation</th>
+        </tr>
+        
+        {% for m in listeModules %}
+        <tr>
+            <td>{{ m.id }}</td>
+            <td>{{ m.nom }}</td>
+            <td>{{ m.enseignant }}</td>
+            <td>{{ m.nbrHeures }}</td>
+            {# Utilisation du filtre 'date' (optionnel mais utile) #}
+            <td>{{ m.date | date("Y-m-d") }}</td> 
+            {# Ajout du lien vers la route 'Affectation' (I.7) #}
+            <td style="text-align: center;"><a href="{{ path('Affectation') }}">Affectation</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endblock %}

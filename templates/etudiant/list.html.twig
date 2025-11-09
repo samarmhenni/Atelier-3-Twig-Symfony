@@ -1,0 +1,19 @@
+{# templates/etudiant/list.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Étudiants{% endblock %}
+
+{% block body %}
+    <h1>Liste des étudiants (I.3)</h1>
+
+    <ul>
+    {# Boucle sur la variable 'etudiants' passée par le Controller #}
+    {% for etudiant in etudiants %}
+        <li>
+            {# I.4. Utilisation du filtre |upper #}
+            {{ etudiant|upper }}
+        </li>
+    {% endfor %}
+    </ul>
+{% endblock %}

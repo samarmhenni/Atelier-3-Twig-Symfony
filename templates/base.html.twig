@@ -1,0 +1,35 @@
+{# templates/layout.html.twig #}
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>{% block title %}Bienvenue!{% endblock %} - Atelier Twig</title>
+        <style>
+            body { font-family: sans-serif; }
+            .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; padding: 20px; }
+            nav a { margin-right: 15px; text-decoration: none; font-weight: bold; }
+        </style>
+    </head>
+    <body>
+        <header>
+            <nav>
+                {# Utilisation de la fonction Twig path() pour créer des liens vers les routes nommées dans le Controller #}
+                <a href="{{ path('liste') }}">Liste Étudiants</a> |
+                <a href="{{ path('module_index') }}">Liste Modules</a> |
+                <a href="{{ path('index_fils') }}">Test Héritage</a>
+            </nav>
+            <hr>
+        </header>
+        
+        <main class="example-wrapper">
+            {# Le bloc body sera remplacé par le contenu des templates fils #}
+            {% block body %}{% endblock %}
+        </main>
+        
+        <footer>
+            <hr>
+            <p style="text-align: center;">&copy; 2025-2026 TEK-UP - Footer du Template Père</p>
+        </footer>
+    </body>
+</html>
